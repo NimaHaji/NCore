@@ -1,0 +1,106 @@
+# ----- Python / local tooling -----
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+*.bak
+*.tmp
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+
+# ----- builds / packaging output -----
+build/
+dist/
+*.log
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*.msi
+
+# ----- local runtime data (never commit user data) -----
+subs/
+runtime.json
+core/runtime.json
+/settings.json
+/credentials.json
+/secrets.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# ----- user exports / generated dumps (may contain credentials) -----
+*.npvt
+*.npvs
+*.npvo
+!tests/fixtures/*.npvt
+!tests/fixtures/*.npvs
+!tests/fixtures/*.npvo
+/test.json
+/test.txt
+/config.json
+/config.txt
+/subs-export.json
+/subs-export.txt
+
+# ----- unrelated Warp-Plus leftovers -----
+# Remove the README.md/package*.json rules if these files are replaced
+# with real project files later.
+warp-plus*
+warp_*
+cloudflare-warp_*
+*.deb
+README.md
+package.json
+package-lock.json
+node_modules/
+references/
+_verify.png
+
+# ----- AI assistants / agents -----
+.zcode/
+.opencode/
+.claude/
+.cursor/
+.windsurf/
+.continue/
+.specstory/
+.codex/
+.kiro/
+.trae/
+.roo/
+.junie/
+.aider*
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+opencode.json
+.mcp.json
+.cursorrules
+.windsurfrules
+.github/copilot-instructions.md
+
+# ----- OS / editors -----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+.vs/
