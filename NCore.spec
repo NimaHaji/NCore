@@ -20,6 +20,9 @@ datas += [
     ("npvt/assets", "npvt/assets"),
     ("tables.json", "."),
     ("assets", "assets"),
+    ("licenses", "licenses"),
+    ("LICENSE", "."),
+    ("THIRD_PARTY_NOTICES.md", "."),
 ]
 datas += collect_data_files("flet")
 
@@ -44,7 +47,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='NPV2VLESS',
+    name='NCore',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -63,5 +66,5 @@ coll = COLLECT(
     strip=False,
     upx=True,
     upx_exclude=[],
-    name='NPV2VLESS',
+    name='NCore',
 )

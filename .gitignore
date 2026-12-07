@@ -69,7 +69,6 @@ warp-plus*
 warp_*
 cloudflare-warp_*
 *.deb
-README.md
 /package.json
 /package-lock.json
 node_modules/

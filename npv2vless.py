@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""npv2vless — extract standard VPN config URIs from NPV configs.
+"""NCore CLI — extract standard VPN config URIs from NPV configs.
 
 Inputs:
     .npvt            classic NPV Tunnel (NPVT1) container
