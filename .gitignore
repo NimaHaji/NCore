@@ -20,6 +20,9 @@ env/
 # ----- builds / packaging output -----
 build/
 dist/
+out/
+release/
+*.blockmap
 *.log
 *.zip
 *.rar
@@ -60,16 +63,14 @@ core/runtime.json
 /subs-export.json
 /subs-export.txt
 
-# ----- unrelated Warp-Plus leftovers -----
-# Remove the README.md/package*.json rules if these files are replaced
-# with real project files later.
+# ----- unrelated Warp-Plus leftovers (root only) -----
+# The real React/Electron project lives in frontend/ and is tracked.
 warp-plus*
 warp_*
 cloudflare-warp_*
 *.deb
-README.md
-package.json
-package-lock.json
+/package.json
+/package-lock.json
 node_modules/
 references/
 _verify.png

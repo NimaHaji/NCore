@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launcher for the NPV → VLESS desktop app.
+"""Launcher for the NCore desktop app.
 
 Usage:
     python npv_app.py                 # desktop window (Windows)

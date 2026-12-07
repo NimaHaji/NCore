@@ -1,13 +1,14 @@
 """Build the portable Windows package in one step.
 
-Runs PyInstaller with NPV2VLESS.spec, adds README-USE.txt to the output
-folder, and creates dist/NPV2VLESS-portable.zip.
+Runs PyInstaller with NCore.spec, adds README-USE.txt to the output
+folder, and creates dist/NCore-portable.zip.
 """
 
 from __future__ import annotations
 
 import hashlib
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -15,18 +16,18 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SPEC = ROOT / "NPV2VLESS.spec"
-DIST = ROOT / "dist" / "NPV2VLESS"
-ZIP = ROOT / "dist" / "NPV2VLESS-portable.zip"
+SPEC = ROOT / "NCore.spec"
+DIST = ROOT / "dist" / "NCore"
+ZIP = ROOT / "dist" / "NCore-portable.zip"
 README = ROOT / "packaging" / "README-USE.txt"
-EXE = DIST / "NPV2VLESS.exe"
+EXE = DIST / "NCore.exe"
 
 
 def running_from_dist() -> bool:
     if sys.platform != "win32":
         return False
     command = (
-        "Get-Process NPV2VLESS,xray -ErrorAction SilentlyContinue | "
+        "Get-Process NCore,xray -ErrorAction SilentlyContinue | "
         "ForEach-Object { $_.Path }"
     )
     try:
@@ -84,6 +85,17 @@ def sanitize() -> None:
     ):
         stale.unlink(missing_ok=True)
 
+    # Ensure every distributed copy carries the license notices.
+    notices = DIST / "licenses"
+    notices.mkdir(parents=True, exist_ok=True)
+    for source in sorted((ROOT / "licenses").glob("*")):
+        if source.is_file():
+            shutil.copy2(source, notices / source.name)
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+        source = ROOT / name
+        if source.is_file():
+            shutil.copy2(source, DIST / name)
+
 
 def package() -> None:
     print("[2/2] Packaging portable ZIP ...")
@@ -95,7 +107,7 @@ def package() -> None:
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(DIST.rglob("*")):
             if path.is_file():
-                name = Path("NPV2VLESS") / path.relative_to(DIST)
+                name = Path("NCore") / path.relative_to(DIST)
                 if name.as_posix().endswith("/core/runtime.json"):
                     raise SystemExit(f"refusing to package sensitive file: {path}")
                 archive.write(path, name)
@@ -123,7 +135,7 @@ def main() -> None:
         raise SystemExit(f"readme template not found: {README}")
     if running_from_dist():
         raise SystemExit(
-            "NPV2VLESS or its xray is running from dist\\NPV2VLESS — "
+            "NCore or its xray is running from dist\\NCore — "
             "close the app, then build again."
         )
     build()

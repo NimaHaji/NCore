@@ -136,7 +136,7 @@ class App:
     # ------------------------------------------------------------------ UI
     def _build_ui(self) -> None:
         page = self.page
-        page.title = "NPV → VLESS"
+        page.title = "NCore"
         page.padding = 0
         page.theme_mode = ft.ThemeMode.DARK
         page.fonts = {
@@ -161,7 +161,7 @@ class App:
         )
 
         page.appbar = ft.AppBar(
-            title=ft.Text("NPV → VLESS", weight=ft.FontWeight.BOLD),
+            title=ft.Text("NCore", weight=ft.FontWeight.BOLD),
             bgcolor=ft.Colors.with_opacity(0.35, BG_CARD),
             actions=[self.status_chip, ft.Container(width=12)],
         )
@@ -1707,7 +1707,7 @@ class App:
 
 def run(web: bool = False, preload: Optional[Path] = None, port: int = 8555) -> None:
     async def main(page: ft.Page) -> None:
-        page.title = "NPV → VLESS"
+        page.title = "NCore"
         try:
             App(page, preload_file=preload)
         except Exception:
